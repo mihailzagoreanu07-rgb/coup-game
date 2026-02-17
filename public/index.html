@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Coup LAN</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="top">
+        <div class="title">Coup LAN, 3 till 6 spelare</div>
+        <div class="sub">
+          Hosten kör servern, andra ansluter via <span class="mono">http://HOST-IP:3000</span>
+        </div>
+      </header>
+
+      <section id="joinPanel" class="card">
+        <h2>Gå med</h2>
+        <div class="row">
+          <input id="nameInput" placeholder="Ditt namn" maxlength="20" />
+          <button id="joinBtn">Join</button>
+        </div>
+        <div id="joinError" class="error"></div>
+        <div class="hint">
+          Tips: Om folk inte når dig, kolla att brandväggen släpper igenom port 3000.
+        </div>
+      </section>
+
+      <section id="lobbyPanel" class="card hidden">
+        <h2>Lobby</h2>
+        <div id="lobbyPlayers" class="list"></div>
+        <div class="row">
+          <button id="startBtn" class="primary hidden">Starta spel (host)</button>
+          <button id="resetBtn" class="hidden">Reset lobby (host)</button>
+        </div>
+        <div class="hint">
+          Spelet startar när host trycker start. Ni behöver vara 3 till 6.
+        </div>
+      </section>
+
+      <section id="gamePanel" class="hidden">
+        <div class="grid">
+          <div class="card">
+            <h2>Spelstatus</h2>
+            <div id="turnInfo" class="turn"></div>
+            <div id="playersBoard" class="players"></div>
+          </div>
+
+          <div class="card">
+            <h2>Du</h2>
+            <div id="youInfo"></div>
+            <div id="yourCards" class="cards"></div>
+
+            <div id="actionArea" class="actions"></div>
+
+            <div id="promptArea" class="prompt"></div>
+          </div>
+
+          <div class="card">
+            <h2>Logg</h2>
+            <div id="log" class="log"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+  </body>
+</html>
